@@ -7,7 +7,7 @@
 
 ## 🚀 Quick Start
 New here? Get training in 5 minutes:
-1. [[Getting-Started#Prerequisites|Check requirements]]
+1. [[https://github.com/Ktiseos-Nyx/Ktiseos-Nyx-Trainer/wiki/Getting-Started#1-prerequisites|Check requirements]]
 2. [[01-Getting-Started#First-Run|Launch your first job]]
 3. [[03-Troubleshooting|Stuck? See common fixes]]
 
