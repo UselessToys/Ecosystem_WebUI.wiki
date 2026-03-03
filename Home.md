@@ -7,9 +7,9 @@
 
 ## 🚀 Quick Start
 New here? Get training in 5 minutes:
-1. [[Getting-Started#1-prerequisites|Check requirements]]
-2. [[Getting-Started#2-installation|Installation]]
-3. [[Getting-Started#3-starting-the-application|Launch]]
+1. [Getting-Started|Installation](https://github.com/Ktiseos-Nyx/Ktiseos-Nyx-Trainer/wiki/Getting-Started#1-prerequisites)
+2. [Getting-Started|Installation](https://github.com/Ktiseos-Nyx/Ktiseos-Nyx-Trainer/wiki/Getting-Started#2-installation)
+3. [Getting-Started|Launch](https://github.com/Ktiseos-Nyx/Ktiseos-Nyx-Trainer/wiki/Getting-Started#3-starting-the-application)
 4. [Getting-Started|Training](https://github.com/Ktiseos-Nyx/Ktiseos-Nyx-Trainer/wiki/Getting-Started#5-your-first-training-run)
 
 ## 📚 Documentation Index
