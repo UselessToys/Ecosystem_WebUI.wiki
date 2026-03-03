@@ -16,7 +16,7 @@ New here? Get training in 5 minutes:
 ### For Users
 | Page | Description |
 |------|-------------|
-| [[01-Getting-Started]] | Installation, setup, first training run |
+| [[Getting Started]] | Installation, setup, first training run |
 | [[02-Configuration]] | Form fields, optimizer choices, path conventions |
 | [[03-Troubleshooting]] | Error messages, log locations, recovery steps |
 | [[04-Concepts]] | LoRA basics, gradient checkpointing, scheduler deep dives |
