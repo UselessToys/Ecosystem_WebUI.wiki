@@ -1,6 +1,6 @@
 # Getting Started
 
-> Approaching beta — June 2026
+> v0.2.1-BETA
 > Cross-platform LoRA training interface (Next.js + FastAPI)
 
 This guide walks you through installing and running your first training session. For detailed platform-specific instructions, see [[Installation]].

@@ -1,82 +1,133 @@
 # Changelog
 
-All notable changes to this project. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+All notable changes to this project.
 
 ---
 
-## Unreleased — dev branch
+## v0.2.1-BETA — dev branch (June 2026)
 
-### Fixed
-- **SDXL NaN loss (root cause)** — `_tokenize_tags` left overflow/padding chunks with all-False CLIP attention masks. `exp(dtype.min)` underflows to 0 in bf16/fp32, producing `0/0 = NaN` in softmax. Fixed by setting `ones_mask_chunk` on three overflow paths in `strategy_base.py`.
-- **min_snr_gamma_enabled missing from 4 presets** — Illustrious AdamW8bit, Illustrious CAME Conservative, Pony Prodigy, and pony_template predated the `_enabled` flag convention.
-- **Custom optimizer crash/corruption bugs** — adammini bare param not wrapped in list; dehaze NameError on adaptive_muon path; fmarscrop TypeError; adopt in-place sqrt corruption; laprop alias mutation.
-- **min_snr_gamma injected on every run** — default value of 5.0 caused SNR weighting on every run regardless of intent. Now gated on `min_snr_gamma_enabled`.
-- **disable_cross_attn_mask flag not read** — argparse flag existed but was never connected to the training loop.
-- **optimizer_args sent as array instead of string** — caused silent arg-parsing failures for custom optimizers.
-
-### Changed
-- README restructured — removed conversational copy, expanded documentation links.
-
----
-
-## 0.1.x-alpha — shipped to dev since 2026-04-30 main merge
+Official beta release. Major expansion of ComfyUI integration, community presets, auto-tagger redesign, and bug fixes.
 
 ### Added
-- Tag viewer — Civitai-inspired chip filter UI on the tag editor page
-- Stop training button on the training monitor
-- WD14 3-way overwrite mode — overwrite / append / ignore
-- Live training monitor — step count, loss, learning rate, ETA from tqdm output
-- Anima, SDXL, Illustrious, and Pony preset templates
-- NoobAI-XL-v1.1 (EPS) added to model browser
+- ComfyUI fully integrated: bundled workspace, workflow templates (SDXL KNX v13.5), Adetailer with SAM model picker, LoRA Manager, model provisioning
+- Tabbed auto-tagger with React Hook Form: WD14/BLIP/GIT controls fully wired
+- Community preset library: 40+ presets across all model types (CAME, DoRA, Flux, Illustrious, Pony, Anima, etc.)
+- Live training monitor: step count, loss, learning rate, ETA parsed from tqdm
+- Stop training button, WD14 3-way overwrite mode, tag viewer with Civitai-inspired chip UI
+- WandB/TensorBoard logging tab in training form
 - Dev-branch provisioning scripts for VastAI and RunPod
-- `fetch-restart.sh` — full pull + npm install + build + restart
-- Weight decay auto-injected into `optimizer_args` for custom optimizers
 
 ### Fixed
-- CAME NaN (network_train_unet_only default True → False)
-- Conservative CAME preset fp16+conv_dim:32 → bf16+conv_dim:0
-- Log cursor wrap-around — deque-relative index replaced with absolute counter
-- Training log polling — visibility-aware polling with fixed cadence
-- Log poller race condition at epoch boundary on tab switch
-- ZIP dataset upload — request body piped instead of buffered (fixes ECONNRESET)
-- Dataset `tags_present` flag — tag editor now shows status correctly
-- LoggingCard Radix fix — `log_with` uses `'none'` sentinel instead of empty string
-- TOML generation path — config written directly to `config/`
-- `enable_bucket` now respects user config (was hardcoded True)
-- `network_train_unet_only` no longer passed in checkpoint training mode
-- HF upload form — token pre-filled from saved settings
-- LoRA resize — removed alpha input field (SVD auto-calculates it)
-- Merge/resize subprocesses now have timeouts
-- CUDA availability check before `--device cuda`
-- CheckpointTrainingConfig TypeScript type includes SD3.5, Chroma, Anima
-- AbortError console noise on navigation suppressed
-- Anima presets — `clip_skip: 1`, `keep_tokens: 1` applied across all configs
+- SDXL NaN loss root cause — CLIP softmax 0/0 on all-False attention masks
+- CAME NaN with `network_train_unet_only` (default True → False)
+- Custom optimizer crash/corruption bugs (adammini, dehaze, fmarscrop, adopt, laprop)
+- Training log streaming: deque wrap-around, poller race conditions, AbortError noise
+- ZIP dataset upload: ECONNRESET on files over ~400 MB
+- Cross-platform: Windows path fixes, non-C: drive support, Unicode encoding
+- Security: CWE-23 path traversal fixes across tagger, files API, model paths
+- ComfyUI: proxy routing, port conflicts, Impact Pack node detection, CORS headers
 
 ### Changed
+- Next.js 15 → 16 (security + Turbopack)
 - shadcn CLI 3.6.1 → 4.7.0
-- Next.js 15 → 16 (PR #355, security bump)
-- PostCSS CVE-2026-41305 patched
-- fast-uri CVE-2026-6322 patched
+- Multiple CVE patches (PostCSS, fast-uri, wandb, follow-redirects)
 
 ---
 
-## 0.1.0-alpha — 2026-04-30 initial alpha release
+## v0.2.0-dev — February 12, 2026
 
-Initial alpha. Core LoRA training pipeline working end-to-end on VastAI and local NVIDIA GPU.
+### Added
+- Complete Node.js API migration — WD14 tagging, config API, and remaining routes running natively
+- WD14 tagger runs entirely in Node.js via ONNX Runtime
+- File-based logging system for all platforms
+- Illustrious-XL CAME Conservative training preset
 
-### Features at launch
-- Web UI (Next.js 15 + FastAPI) for LoRA training on SDXL, SD1.5, Flux, SD3/SD3.5, Lumina
-- Dataset upload, WD14/BLIP/GIT auto-tagging, caption editor
-- Training configuration with preset system
-- Civitai model browser and HuggingFace upload
-- LoRA merge, resize, and checkpoint merge utilities
-- VastAI one-click deploy
+### Improved
+- Platform-specific requirements files
+- Native Node.js addons lazily loaded to prevent build failures
+- Windows installer properly installs PyTorch with CUDA 12.1
+- Preset loading and form persistence fixes
+
+### Fixed
+- TOML generation for bucketing and vae_batch_size defaults
+- Windows installer syntax errors, encoding issues, dataset paths
+- Missing abstract methods in KohyaTrainer
+- 0.0.0.0 binding for production Docker/VastAI
+
+---
+
+## v0.1.0-dev — January 1, 2026
+
+### Added
+- Turbopack enabled by default (50% RAM reduction on Windows)
+- Complete migration to shadcn/ui components
+- Auto-Tag page UX redesign with unified model selector
+- Tag Editor redesigned with modern pill interface
+- WebSocket proxy for real-time log streaming
+
+### Breaking
+- Removed all Jupyter notebook dependencies
+- Full web UI architecture (FastAPI + Next.js)
+- Windows now primary development platform
+
+---
+
+## v0.0.9-dev — December 17, 2025
+
+Complete TOML configuration generator for training parameters. Training configuration tabs reorganized.
+
+---
+
+## v0.0.8-dev — December 15, 2025
+
+ESLint configuration overhaul, dependency alignment, bug fixes.
+
+---
+
+## v0.0.7-dev — December 14, 2025
+
+Frontend validation module, improved job ID handling, Next.js routing fixes.
+
+---
+
+## v0.0.6-dev — December 13, 2025
+
+VastAI one-click deployment with working template.
+
+---
+
+## v0.0.5-dev — December 12, 2025
+
+Parallel upload performance, VastAI provisioning resilience, Next.js 15.4.8 → 15.4.10.
+
+---
+
+## v0.0.4-dev — December 9, 2025
+
+Restart scripts with `--skip-install`, ZIP/URL upload flow, navbar reorganization.
+
+---
+
+## v0.0.3-dev — December 8, 2025
+
+VastAI best practices from Ostris's AI-Toolkit, starting script fixes.
+
+---
+
+## v0.0.2-dev — December 4, 2025
+
+Captioning service (BLIP, GIT), checkpoint training, Docker CI workflow, VastAI template modernization.
+
+---
+
+## v0.0.1-dev — December 1, 2025
+
+Initial release. Jupyter interface removed, web-based dataset editing gallery with tag management.
 
 ---
 
 ## Known Issues
 
-- Compass, LPFAdamW, RMSProp optimizers are wired but not yet in the UI dropdown
+- Compass, LPFAdamW, RMSProp optimizers wired but not yet in UI dropdown
 - Rex and CosineAnnealing schedulers vendored but not exposed in UI
-- Preset list needs an organization pass
-- Flux and SD3 need real-world testing (confirmed working in the backend)
+- Flux and SD3 need real-world testing

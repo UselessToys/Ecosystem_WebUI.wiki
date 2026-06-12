@@ -4,9 +4,9 @@
 
 A web interface built on Kohya SS. Prepare datasets, auto-tag, train across many model types (SDXL, Flux, SD3, Lumina, Anima...), then generate and test results in a bundled ComfyUI workspace. Runs locally on Windows/Linux or on cloud GPUs (VastAI, RunPod).
 
-| Status | Python | License |
-|--------|--------|---------|
-| Approaching beta — June 2026 | 3.10 or 3.11 | MIT |
+| Version | Python | License |
+|---------|--------|---------|
+| v0.2.1-BETA | 3.10 or 3.11 | MIT |
 
 **Confirmed working:** SDXL, Illustrious, Pony, NoobAI, Flux, Anima
 
